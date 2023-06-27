@@ -15,7 +15,7 @@
     more than that has, in principle, enough to single people out.
 */
 function value_counts(population, attr){
-    var counts = {};
+    var counts = Object.create(null);
 
     for (var i = 0; i < population.length; i++){
         var v = population[i][attr];
@@ -52,10 +52,11 @@ function entropy_of(counts, total){
     sampled enough".
 */
 function joint_counts(population, attrs){
-    var counts = {};
+    var counts = Object.create(null);
 
     for (var i = 0; i < population.length; i++){
-        var key = attrs.map(a => population[i][a]).join("\u0000");
+        // joining with a char isn't necessarily unique, as a value may contain that char
+        var key = JSON.stringify(attrs.map(a => population[i][a]));
         counts[key] = (counts[key] || 0) + 1;
     }
 
@@ -64,6 +65,7 @@ function joint_counts(population, attrs){
 
 function audit(population, attrs){
     var total = population.length;
+    if (!total){return null}
     var per_attr = [];
     var naive_sum = 0;
 

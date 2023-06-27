@@ -63,6 +63,32 @@ function joint_counts(population, attrs){
     return counts;
 }
 
+/*
+    H(A,B) = H(A) + H(B|A)
+    Ie: if knowing A completely determines B then H(A,B) = H(A),
+    and the additional info gotten from B is 0.
+*/
+function conditional_entropy(population, attrs, given){
+    var n = population.length;
+    if (!n){return null}
+    var both = given.concat(attrs);
+    var h1 = entropy_of(joint_counts(population,given),n);
+    var h2 = entropy_of(joint_counts(population,both),n);
+    return Math.max(0,h2-h1);
+}
+
+// How many people are in groups of size <= n? We want a fraction of
+// the population, not a fraction of the distinct tuples.
+function group_sizes(population, attrs){
+    var counts = joint_counts(population,attrs);
+    var sizes = Object.create(null);
+    for (var k in counts){
+        var n = counts[k];
+        sizes[n] = (sizes[n] || 0)+n;
+    }
+    return sizes;
+}
+
 function audit(population, attrs){
     var total = population.length;
     if (!total){return null}
@@ -94,6 +120,8 @@ function audit(population, attrs){
 }
 
 module.exports = {
+    conditional_entropy,
+    group_sizes,
     value_counts,
     surprisal,
     entropy_of,

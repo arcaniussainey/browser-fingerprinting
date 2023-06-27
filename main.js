@@ -82,3 +82,7 @@ console.log("unique browsers:    " + (result.unique_fraction * 100).toFixed(1) +
 var counts = Audit.value_counts(population, "timezone");
 var rare = Object.keys(counts).sort((a, b) => counts[a] - counts[b])[0];
 console.log("\nrarest timezone: " + rare + " = " + Audit.surprisal(counts[rare], population.length).toFixed(2) + " bits");
+
+
+console.log("platform given UA: " + Audit.conditional_entropy(population,["platform"],["userAgent"]));
+console.log("population by group size:", Audit.group_sizes(population,["platform","language"]));

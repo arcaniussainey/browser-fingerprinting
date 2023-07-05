@@ -24,3 +24,6 @@ One mistake it's easy to make is adding up the per-attribute entropies and calli
 - Real data. Everything we measure is only as meaningful as the invented weights in `main.js`.
 - Small-sample correction. With few people, almost every tuple looks unique and joint entropy is biased low.
 - Some notion of what to DO about it, ie: which attributes to round or remove for the biggest drop in bits.
+
+
+We can also calculate H(B|A) by subtracting H(A) from H(A,B), and see how much the joint entropy changes when we omit one attribute. The examples are based on our made up population, so they shouldn't be interpreted as measurements of real browsers.

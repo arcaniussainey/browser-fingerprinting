@@ -86,3 +86,5 @@ console.log("\nrarest timezone: " + rare + " = " + Audit.surprisal(counts[rare],
 
 console.log("platform given UA: " + Audit.conditional_entropy(population,["platform"],["userAgent"]));
 console.log("population by group size:", Audit.group_sizes(population,["platform","language"]));
+
+console.log("info lost on omitting an attr:", Audit.without_attr(population,attrs));

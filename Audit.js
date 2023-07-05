@@ -89,6 +89,19 @@ function group_sizes(population, attrs){
     return sizes;
 }
 
+// Compare how much info is left after removing an attribute from the set.
+// Notably this isn't necessarily the same as its entropy on its own.
+function without_attr(population, attrs){
+    if (!population.length){return []}
+    var h = entropy_of(joint_counts(population,attrs),population.length);
+    var ret = [];
+    for (var i=0; i<attrs.length; i++){
+        var rest = attrs.slice(0,i).concat(attrs.slice(i+1));
+        ret.push({attr: attrs[i], loss: h-entropy_of(joint_counts(population,rest),population.length)});
+    }
+    return ret;
+}
+
 function audit(population, attrs){
     var total = population.length;
     if (!total){return null}
@@ -120,6 +133,7 @@ function audit(population, attrs){
 }
 
 module.exports = {
+    without_attr,
     conditional_entropy,
     group_sizes,
     value_counts,
